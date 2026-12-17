@@ -1,7 +1,7 @@
 # Baton Care — Local Setup & Build Verification Report
 
 - **Date/Time:** 2026-12-17T11:33:30+09:00 (`2026-12-17T02:33:30Z`)
-- **Workspace:** `/home/jini/workspace/aws-amplify-ideas`
+- **Project root:** the `baton-care` repository root
 
 ## 1. Environment & Tool Versions
 
@@ -11,7 +11,7 @@
 | Architecture | `x86_64` |
 | Node.js | `v26.12.1` |
 | npm | `11.20.0` |
-| AWS CLI v2 | `aws-cli/2.44.2 Python/3.14.10 Linux/6.8.0-155-generic exe/x86_64.ubuntu.24` (`/home/jini/.local/bin/aws`, installed under `~/.local/aws-cli` without `sudo`) |
+| AWS CLI v2 | `aws-cli/2.44.2 Python/3.14.10 Linux/6.8.0-155-generic exe/x86_64.ubuntu.24` (`~/.local/bin/aws`, installed under `~/.local/aws-cli` without `sudo`) |
 | `unzip` | Not installed (extracted AWS CLI zip via `python3` `zipfile` preserving modes & symlinks) |
 | `docker` | Not installed (not needed for build/cloud deploy) |
 
@@ -19,7 +19,7 @@
 
 - **Command:** `aws agent-toolkit add-skill --skill-name aws-amplify`
 - **Output:** `Installed aws-amplify (v3) to Codex — ~/.agents/skills/.`
-- **Skill path:** `/home/jini/.agents/skills/aws-amplify/SKILL.md` (`version: v3`)
+- **Skill path:** `~/.agents/skills/aws-amplify/SKILL.md` (`version: v3`)
 - **Proof file:** `docs/agent-toolkit-proof.txt` (includes `aws agent-toolkit list-installed-skills`; note that `list-skills` is `list-installed-skills` in AWS CLI v2.44.2).
 
 ### Cross-Check vs `aws-amplify` v3 Skill (No Blocking Issues)
@@ -80,12 +80,12 @@
 ## 5. Warnings & Notes
 
 - No build, TypeScript, or test warnings.
-- `aws login`, `aws configure`, cloud deploy, Docker, and GitHub push were intentionally not executed.
+- `aws login`, `aws configure` and the cloud deploy were intentionally not executed in this local verification run.
 - `aws agent-toolkit list-skills` is named `aws agent-toolkit list-installed-skills` in AWS CLI `2.44.2`.
 
-## 6. Next Commands (Run by User After Browser Login)
+## 6. Next commands (after AWS sign-in)
 
-Ensure `~/.local/bin` is on `PATH` (already in `~/.bashrc`), then run from `/home/jini/workspace/aws-amplify-ideas`:
+Ensure `~/.local/bin` is on `PATH`, then run from the repository root:
 
 ```bash
 aws login

@@ -6,21 +6,20 @@ Deadline: **2027-01-15 23:59 PT = 2027-01-16 16:59 KST**. Ship gate is pass/fail
 
 | # | Requirement | Status (2026-12-17) | Where / next step |
 |---|---|---|---|
-| 1 | **Agent Toolkit proof** — Amplify skill installed in AWS Agent Toolkit and used to build the app | ⏳ To install on home PC | Run AWS CLI v2 latest install + `aws agent-toolkit add-skill --skill-name aws-amplify`; capture output in `docs/agent-toolkit-proof.txt`; mention in article; link proof from the project post |
-| 2 | **Amplify deployment** — live on AWS Amplify, free tier (Basic plan) | ⏳ Blocked on user | User sign-in to builder.aws.com + AWS account (`wls723@gmail.com`) + card if required for Free Tier; `aws login` on home PC; `aws amplifygen3 create --name baton-care` → `aws amplifygen3 deploy`. Config ready: `amplify.jsonc`, `migrations/…sql`, Vite build |
+| 1 | **Agent Toolkit proof** — Amplify skill installed in AWS Agent Toolkit and used to build the app | ✅ Done | `aws agent-toolkit add-skill --skill-name aws-amplify` output captured in `docs/agent-toolkit-proof.txt`; skill guidance applied to `amplify.jsonc`, migrations/RLS and the Vite env inlining; linked from the README |
+| 2 | **Amplify deployment** — live on AWS Amplify, free tier (Basic plan) | ⏳ Needs AWS sign-in | `aws login`, then `aws amplifygen3 create --name baton-care` → `aws amplifygen3 deploy`. Config ready and verified locally: `amplify.jsonc`, `migrations/…sql`, Vite build |
 | 3 | **Live app** — public URL reachable during judging | ⏳ After deploy | Take the `Visit:` URL from `aws amplifygen3 deploy` output; verify it loads, sign up, create circle, add entry, demo works, no console errors; keep it live through Feb 2027 (resume backend if paused after 7 idle days: `aws amplifygen3 backend resume`) |
-| 4 | **GitHub repo** — public, code + README, OSI license | ✅ Ready to publish (not yet pushed) | Create public repo `wls723-spec/baton-care` (MIT, LICENSE present, README present). Do not publish before the user agrees — public visibility is outward-facing |
-| 5 | **Demo video** — <3 min, public on YouTube/Vimeo/Facebook Video/Youku | 📝 Script drafted | Follow `docs/video-script.md`. Requirements: **verbal mention of the Competition**; **`#AWSAmplifyCompetition` at the very beginning of the video description**; no third-party trademarks or copyrighted music; show the app actually working |
+| 4 | **GitHub repo** — public, code + README, OSI license | ✅ Ready | Public repo `wls723-spec/baton-care` (MIT `LICENSE`, README with architecture, Amplify Gen 3, RLS and offline outbox) |
+| 5 | **Demo video** — <3 min, public on YouTube/Vimeo/Facebook Video/Youku | 📝 Script drafted; screen capture recorded | Follow `docs/video-script.md`. Requirements: **verbal mention of the Competition**; **`#AWSAmplifyCompetition` at the very beginning of the video description**; no third-party trademarks or copyrighted music; show the app actually working |
 | 6 | **Article** — ≥500 words on AWS Builder Center | 📝 Draft (≈900 words) | `docs/article-draft.md` covers (a)–(g): overview/problem, aha, tip/resource, what I learned/different, cost to run, category, links. Replace placeholders (live URL, repo URL, video URL) before publishing |
 | 7 | **Category tag** — exactly one | ✅ Decided (`#social-good`) | On the Builder Center project post, select tag `#social-good` (Social good) |
 | 8 | **Original work** — not published before | ✅ Yes | New app, repo, name, code and design created 2026-12-17 for this hackathon; never deployed or posted before |
 
-## User actions needed (blocking)
+## Steps that need the AWS account owner
 
-1. **Sign in to builder.aws.com** (AWS Builder ID) in the remote browser; open the hackathon page and press **참여 (Join)**. Then create the project post.
-2. **AWS account** — sign in as `wls723@gmail.com` (or the account intended for this). Confirm whether the account is on the **AWS Free Tier** / Amplify Basic ($0). AWS may ask for a **credit card** to verify the account (Free Tier does not auto-charge; Amplify Basic never bills).
-3. **`aws login` on the home PC** (Hermes PC) — opens a browser to approve the CLI; then deployment commands can run without further input.
-4. Final review before publishing the repo, video, article, and the project post.
+1. **AWS sign-in** — `aws login` (browser approval) so the CLI can create the app.
+2. **Deploy** — `aws amplifygen3 create --name baton-care` then `aws amplifygen3 deploy`; publish the `Visit:` URL in the README, article and video description.
+3. **Builder Center post** — create the project post for the joined hackathon, paste the links, and select `#social-good`.
 
 ## After deployment — smoke test on the public URL
 

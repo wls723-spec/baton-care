@@ -5,7 +5,7 @@ Host: Linux x86_64 (6.8.0-155-generic, Ubuntu 24)
 
 ## 1. AWS CLI v2 Version
 $ which aws
-/home/jini/.local/bin/aws
+~/.local/bin/aws
 
 $ aws --version
 aws-cli/2.44.2 Python/3.14.10 Linux/6.8.0-155-generic exe/x86_64.ubuntu.24
@@ -23,7 +23,7 @@ $ aws agent-toolkit list-installed-skills
         {
             "agent": "Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf)",
             "name": "aws-amplify",
-            "path": "/home/jini/.agents/skills/aws-amplify/SKILL.md"
+            "path": "~/.agents/skills/aws-amplify/SKILL.md"
         }
     ]
 }
@@ -33,7 +33,7 @@ $ cat ~/.agents/skills/aws-amplify/.aws-skill-metadata
 
 ## 4. Installed Skill Location
 $ find ~/.claude ~/.kiro ~/.cursor ~/.codex ~/.config ~/.gemini ~/.agents -path '*aws-amplify/SKILL.md' 2>/dev/null
-/home/jini/.agents/skills/aws-amplify/SKILL.md
+~/.agents/skills/aws-amplify/SKILL.md
 
 ## 5. Skill Guidance Applied to Baton Care (5-line summary)
 1. amplify.jsonc: Uses Gen 3 schema (`name`, `deploy`, `backend.auth`) with valid JSONC (no trailing commas), keeping `emailAndPassword.enabled: true` and `appName` since `backend.auth` replaces defaults whole.

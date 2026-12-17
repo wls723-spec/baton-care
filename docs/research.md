@@ -111,8 +111,8 @@ All winners also get: a spot in a web-based showcase led by AWS experts, a featu
 - **Vite**: in `vite.config.ts`, `define` `import.meta.env.AMPLIFY_BACKEND_URL` and `..._PUBLISHABLE_KEY` from `process.env`; Amplify injects these for every deployment. Output `dist`; set `"spa_fallback": "/index.html"` in `amplify.jsonc` for client-side routes.
 - **Migrations**: `migrations/<14-digit UTC timestamp>_<description>.sql`; applied in filename order; each new table needs `enable row level security`, per-operation policies to `authenticated`, and `grant ... to authenticated`. `auth.uid()` is text; wrap as `(select auth.uid())` in policies. A legitimate `security definer` helper lives in a `private` schema and is not served by `/rest/rpc`.
 
-## Open items that require the user (checked 2026-12-17)
+## Deployment steps that still need an AWS account
 
-1. **builder.aws.com sign-in + hackathon "참여" (Join)** — the browser session on builder.aws.com is not signed in. Need the user's AWS Builder ID sign-in (email OTP / password). After joining, the project can be created and tagged `#social-good`.
-2. **AWS account (`wls723@gmail.com`) + credit card** — creating the Amplify app, `aws amplifygen3 create/deploy` and `aws login` need an AWS account. AWS Free Tier registration may require a credit card (per rules). Amplify Basic is $0; no other paid services used.
-3. After sign-in: AWS CLI `aws login` (opens browser) on the Hermes home PC, then `aws amplifygen3 create --name baton-care` and `aws amplifygen3 deploy`.
+1. **AWS sign-in** — `aws login` (browser approval) and a builder.aws.com profile plus a project post tagged `#social-good`.
+2. **AWS account + card** — creating the Amplify app and running `aws amplifygen3 create/deploy` need an AWS account; Free Tier registration may ask for a credit card (per rules). Amplify Basic is $0 and no other paid service is used.
+3. **Deploy** — `aws amplifygen3 create --name baton-care` then `aws amplifygen3 deploy`; the output `Visit:` URL is the live app.

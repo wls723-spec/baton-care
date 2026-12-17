@@ -8,3 +8,5 @@ amplify_outputs.json
 .vite/
 *.log
 .DS_Store
+shots/
+preview*.log
