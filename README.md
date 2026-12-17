@@ -9,7 +9,7 @@ When a family member is in hospital, care is split into shifts — adult childre
 - **Hackathon:** AWS Builder Center — **Amplify Your Ideas** (deadline 2027-01-15 23:59 PT / 2027-01-16 16:59 KST)
 - **Category tag:** `#social-good` — Social good
 - **Live app:** `<LIVE_URL>` *(to be filled from `aws amplifygen3 deploy` output)*
-- **Demo video:** recorded — 2:08, 1080p, English narration and captions *(public URL to be added; the description begins with `#AWSAmplifyCompetition`)*
+- **Demo video (public):** https://youtu.be/NVb4N6vDrdc — 2:08, English narration and captions (recorded at 1080p; the YouTube upload is 720p). The description begins with `#AWSAmplifyCompetition`.
 - **Builder Center article:** `docs/article-draft.md`
 - **License:** MIT (see `LICENSE`)
 
