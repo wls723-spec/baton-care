@@ -1,7 +1,7 @@
 # Baton Care: the shift handoff for family caregivers
 
 **Category: Social good — `#social-good`**
-**Links: [Live app](<LIVE_URL>) · [GitHub repo](<REPO_URL>) · [Demo video](<VIDEO_URL>)**
+**Links: [Live app](<LIVE_URL>) · [GitHub repo](<REPO_URL>) · [Demo video](https://youtu.be/NVb4N6vDrdc)**
 
 It is 7:04 AM in a hospital hallway. You have forty-five seconds before the bus leaves, and your brother, just off the night shift, asks: *"Did the doctor come?"* You both open KakaoTalk and scroll back through three days of messages, photos of whiteboards, and half-remembered instructions from a nurse. Nobody remembers exactly what was said at 2 AM.
 
@@ -44,6 +44,6 @@ What I would do differently: write the two-user RLS check script before building
 
 - Live app: `<LIVE_URL>`
 - Code (MIT): `<REPO_URL>`
-- Demo video: `<VIDEO_URL>`
+- Demo video: `https://youtu.be/NVb4N6vDrdc`
 
 Baton Care is a shared notebook for families, not medical advice. It exists for the 7:04 AM hallway question — so the next person on shift already has the answer.
