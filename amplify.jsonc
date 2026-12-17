@@ -1,0 +1,20 @@
+{
+  // AWS Amplify Gen 3 app definition — deployed with `aws amplifygen3 deploy`.
+  // Basic (free) plan: hosting, Postgres, auth and Data API are included at $0/month.
+  "name": "baton-care",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  // Client-side routes such as /app/c/<id> fall back to index.html on a direct visit.
+  "spa_fallback": "/index.html",
+  "backend": {
+    "auth": {
+      "appName": "Baton Care",
+      "emailAndPassword": {
+        "enabled": true
+      }
+    }
+  }
+}

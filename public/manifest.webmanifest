@@ -1,0 +1,18 @@
+{
+  "name": "Baton Care — shift handoff for family caregivers",
+  "short_name": "Baton Care",
+  "description": "One calm notebook for families sharing hospital care: meds, symptoms, instructions and doctor questions, handed over cleanly at every shift.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6F0",
+  "theme_color": "#0F5F5B",
+  "categories": ["health", "medical", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

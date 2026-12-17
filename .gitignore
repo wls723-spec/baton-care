@@ -1,0 +1,10 @@
+node_modules/
+dist/
+amplify_outputs.json
+.env
+.env.*
+.secrets/
+.amplify/
+.vite/
+*.log
+.DS_Store

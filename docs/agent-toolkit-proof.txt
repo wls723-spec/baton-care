@@ -1,0 +1,43 @@
+# AWS Agent Toolkit — aws-amplify Skill Installation Proof
+
+Date/Time (local): 2026-12-17T11:32:00+09:00 (2026-12-17T02:32:00Z)
+Host: Linux x86_64 (6.8.0-155-generic, Ubuntu 24)
+
+## 1. AWS CLI v2 Version
+$ which aws
+/home/jini/.local/bin/aws
+
+$ aws --version
+aws-cli/2.44.2 Python/3.14.10 Linux/6.8.0-155-generic exe/x86_64.ubuntu.24
+
+## 2. Install Skill Command & Output
+$ aws agent-toolkit add-skill --skill-name aws-amplify
+  Installed aws-amplify (v3) to Codex — ~/.agents/skills/.
+
+## 3. List Installed Skills Command & Output
+Note: In AWS CLI v2.44.2, the subcommand is `list-installed-skills` (`list-skills` returns ParamValidation: invalid choice).
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf)",
+            "name": "aws-amplify",
+            "path": "/home/jini/.agents/skills/aws-amplify/SKILL.md"
+        }
+    ]
+}
+
+$ cat ~/.agents/skills/aws-amplify/.aws-skill-metadata
+{"version": "v3"}
+
+## 4. Installed Skill Location
+$ find ~/.claude ~/.kiro ~/.cursor ~/.codex ~/.config ~/.gemini ~/.agents -path '*aws-amplify/SKILL.md' 2>/dev/null
+/home/jini/.agents/skills/aws-amplify/SKILL.md
+
+## 5. Skill Guidance Applied to Baton Care (5-line summary)
+1. amplify.jsonc: Uses Gen 3 schema (`name`, `deploy`, `backend.auth`) with valid JSONC (no trailing commas), keeping `emailAndPassword.enabled: true` and `appName` since `backend.auth` replaces defaults whole.
+2. spa_fallback: Configured top-level `"spa_fallback": "/index.html"` for React Router client-side routes instead of a `"/*"` route rewrite that would shadow static assets.
+3. Migrations naming: Placed schema under `migrations/20261217023000_create_baton_care_schema.sql` following the required `<14-digit UTC timestamp>_<description>.sql` convention with `public` tables and `text` owner columns defaulting to `auth.uid()`.
+4. RLS & grants: Enabled RLS explicitly on all tables, wrapped `auth.uid()` as `(select auth.uid())`, added per-operation policies (`WITH CHECK` on `UPDATE`), granted `authenticated` / revoked `anon`, and isolated the recursive-safe membership helper in `private` schema (`SECURITY DEFINER`, `set search_path = ''`).
+5. Vite env define: Inlined `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY` via `vite.config.ts` `define` (never service_role secrets) and omitted pinned `server.port` for Gen 3 compatibility.
